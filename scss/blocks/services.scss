@@ -1,0 +1,136 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+
+
+.pricing {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin: 0 auto;
+    max-width: 1200px;
+    gap: 90px;
+
+    
+
+    @include mq(tablet) {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0;
+    }
+}
+
+.card {
+    display: flex;
+    flex-direction: column; 
+    flex: 1;
+
+    &__header {
+        display: flex;
+        height: 90px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+
+        &--light {
+            background-color: $color-secondary;
+        }
+
+        &--dark {
+            background-color: $color-accent;
+        }
+
+        @include mq(tablet) {
+            width: 105%;
+            border-radius: 15px;
+        }
+
+    }
+
+    &__body {
+        margin: 0 auto;
+        width: 85%;
+        
+    }
+
+    &__text {
+        font-weight: 400;
+        font-size: 15px;
+        margin-top: 26px;
+    }
+
+    &__list {
+        margin-top: 40px;
+    }
+
+    &__item {
+        font-size: 15px;
+        font-weight: 400;
+    }
+
+    &__subtitle {
+        margin-top: 38px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    &__link {
+        color: $color-text-second;
+    }
+
+     
+
+    &__title {
+        display: inline-block;
+        color: $color-text-first;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    &__price_row {
+        margin-top: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__price_label {
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    &__price_item {
+        font-size: 30px;
+        font-weight: 500;
+        color: $color-text-second;
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+        margin-top: 50px;
+    }
+}
+
+
+.button {
+    display: inline-block;
+    height: 57px;
+    width: 100%;
+    border: none;
+    border-radius: $radius-button;
+
+    &--primary {
+        background-color: $color-accent;
+        color: $color-text-first;
+    }
+
+    &--secondary {
+        background-color: $color-tertiary;
+        color: $color-text-second;
+    }
+
+}

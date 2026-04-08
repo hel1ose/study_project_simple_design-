@@ -1,0 +1,141 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+
+.header {
+    background-color: $background;
+    width: 100%;
+    
+    box-shadow: 0px 4px 37px 0px #0000000D;
+
+    &__container {
+        max-width: 1200px;
+        padding: 30px 20px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        @include mq(tablet) {
+            padding: 40px 50px 30px 50px; 
+        }
+
+        @include mq(desktop) {
+            padding:50px 130px 30px 130px; 
+        }
+    }
+
+    &__nav, 
+    &__contacts {
+        display: none;
+    }
+
+    @include mq(desktop) {
+        &__nav, 
+        &__contacts {
+            display: flex;
+        }
+
+        &__container &__burger {
+            display: none;
+        }
+        
+    }
+}
+
+
+.logo {
+    text-decoration: none;
+    display: inline-block;
+
+    &__title {
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: $color-text;
+    line-height: 1.2;
+    margin: 0;
+
+    &--accent {
+      color: $color-accent;
+    }
+  }
+
+  &__subtitle {
+    font-weight: 400;
+    font-size: 10px;
+    margin: 0;
+    color: $color-muted;
+  }
+
+}
+
+.nav {
+  &__list {
+    display: flex;
+    gap: 30px; 
+    list-style-type: none;
+  }
+
+  &__link {
+    text-decoration: none;
+    color: $color-text;
+    font-size: 15px;
+    font-weight: 400;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.2s ease;
+
+    &:hover {
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 10px;
+        color: $color-accent;
+    }
+
+    &--active {
+      color: $color-accent;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 30px;
+        height: 2px;
+        background-color: $color-accent;
+      }
+    }
+  }
+}
+
+
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #000000;
+    border-radius: 1px;
+
+    &:nth-child(2) {
+      width: 70%;
+      align-self: flex-end;
+    }
+
+  }
+
+  
+}

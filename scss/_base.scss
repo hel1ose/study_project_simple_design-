@@ -1,0 +1,28 @@
+@use "variables" as *;
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  src: url(../fonts/MontserratAlternates-Regular.ttf);
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  src: url(../fonts/MontserratAlternates-Medium.ttf);
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Montserrat Alternates";
+  src: url(../fonts/MontserratAlternates-SemiBold.ttf);
+  font-weight: 600;
+}
+
+* {
+  font-family: $font-family;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

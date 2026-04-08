@@ -1,0 +1,39 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.contacts {
+    display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 10px;
+
+  &__icon {
+    margin: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__number {
+    margin: 0;
+    font-weight: 700;
+    font-size: 16px;
+    color: $color-text;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__hours {
+    margin: 0;
+    font-size: 12px;
+    color: $color-muted;
+    text-align: right;
+  }
+}
